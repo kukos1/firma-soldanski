@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartamenty nad Rzeką - PAWEŁ SOŁDAŃSKI</title>
+    <!-- Skopiuj tutaj całą zawartość sekcji <head> z pliku inwestycje.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Skopiuj tutaj cały blok <style> z pliku inwestycje.html */
+         :root {
+            --primary-color: #0a2342; --secondary-color: #2ca58d; --light-gray-color: #f4f4f4;
+            --dark-gray-color: #333; --white-color: #ffffff; --font-family: 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: var(--font-family); line-height: 1.6; color: var(--dark-gray-color); }
+        .container { max-width: 1200px; margin: auto; padding: 0 2rem; }
+        h1, h2, h3, h4 { font-weight: 600; color: var(--primary-color); }
+        .btn { display: inline-block; padding: 12px 28px; background: var(--secondary-color); color: var(--white-color); text-decoration: none; border-radius: 5px; font-weight: 600; transition: transform 0.3s ease, background-color 0.3s ease; }
+        .btn:hover { background-color: #248b75; transform: translateY(-3px); }
+        #main-header { background: var(--white-color); padding: 1rem 0; position: sticky; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        #main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        #logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        #main-nav ul { list-style: none; display: flex; } #main-nav ul li { margin-left: 2rem; }
+        #main-nav ul li a { text-decoration: none; color: var(--primary-color); font-weight: 600; position: relative; padding-bottom: 5px; }
+        #main-nav ul li a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--secondary-color); transition: width 0.3s ease; }
+        #main-nav ul li a:hover::after { width: 100%; }
+        #main-footer { background: var(--primary-color); color: var(--white-color); text-align: center; padding: 2rem 0; }
+        .investment-header { padding: 5rem 0; background: linear-gradient(rgba(10, 35, 66, 0.7), rgba(10, 35, 66, 0.7)), url('https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center/cover; color: white; text-align: center; }
+        .investment-header h1 { color: white; font-size: 3rem; }
+        .investment-details { padding: 4rem 0; } .details-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+        .main-content h2 { text-align: left; } .main-content p { margin-bottom: 1.5rem; }
+        .sidebar .feature-list { list-style: none; padding: 1.5rem; background: var(--light-gray-color); border-radius: 10px; }
+        .sidebar .feature-list li { display: flex; align-items: center; margin-bottom: 1rem; font-weight: 600; }
+        .sidebar .feature-list i { font-size: 1.2rem; color: var(--secondary-color); margin-right: 1rem; width: 25px; }
+        .gallery { margin-top: 3rem; } .gallery h3 { margin-bottom: 1.5rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .gallery-grid img { width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .back-link { display: inline-block; margin-top: 3rem; color: var(--secondary-color); text-decoration: none; font-weight: 600; }
+        .back-link i { margin-right: 8px; }
+        @media(max-width: 900px) { .details-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <!-- Nawigacja jak w poprzednim pliku -->
+        <div class="container">
+            <a href="index.html" id="logo">PAWEŁ SOŁDAŃSKI</a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="o-nas.html">O nas</a></li>
+                    <li><a href="inwestycje.html">Inwestycje</a></li>
+                    <li><a href="nowosci.html">Nowości</a></li>
+                    <li><a href="wpisy.html">Wpisy</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="investment-header">
+            <h1>Apartamenty nad Rzeką</h1>
+            <p>Nowoczesność i natura w sercu Gdańska</p>
+        </section>
+
+        <section class="investment-details">
+            <div class="container details-grid">
+                <div class="main-content">
+                    <h2>O inwestycji</h2>
+                    <p>Apartamenty nad Rzeką to unikalny projekt zlokalizowany w samym sercu gdańskiego Śródmieścia, z bezpośrednim dostępem do nabrzeża. Inwestycja obejmuje nowoczesny budynek z apartamentami o podwyższonym standardzie, z których większość posiada spektakularny widok na rzekę i panoramę miasta. Projekt architektoniczny nawiązuje do historycznej zabudowy, jednocześnie wprowadzając współczesne, odważne formy.</p>
+                    <p>Mieszkańcy będą mieli do dyspozycji prywatną marinę, strefę fitness oraz reprezentacyjne lobby z recepcją. To oferta skierowana do najbardziej wymagających klientów, ceniących prestiż, komfort i bliskość wszystkich atrakcji, jakie oferuje Gdańsk.</p>
+                    <a href="kontakt.html" class="btn">Zapytaj o tę inwestycję</a>
+
+                    <div class="gallery">
+                        <h3>Galeria</h3>
+                        <div class="gallery-grid">
+                            <img src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Wizualizacja budynku z zewnątrz">
+                            <img src="https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Wnętrze z widokiem na rzekę">
+                            <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Salon w apartamencie">
+                        </div>
+                    </div>
+                </div>
+                <aside class="sidebar">
+                    <h4>Najważniejsze atuty</h4>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Lokalizacja: Gdańsk, Śródmieście</li>
+                        <li><i class="fas fa-building"></i> Liczba apartamentów: 45</li>
+                        <li><i class="fas fa-ruler-combined"></i> Metraże: 50 - 150 m²</li>
+                        <li><i class="fas fa-check-circle"></i> Status: W przygotowaniu</li>
+                        <li><i class="fas fa-calendar-alt"></i> Termin oddania: IV kw. 2027</li>
+                        <li><i class="fas fa-water"></i> Widok na rzekę</li>
+                        <li><i class="fas fa-concierge-bell"></i> Prywatna marina i fitness</li>
+                    </ul>
+                </aside>
+            </div>
+             <div class="container">
+                <a href="inwestycje.html" class="back-link"><i class="fas fa-arrow-left"></i> Powrót do wszystkich inwestycji</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2025 PAWEŁ SOŁDAŃSKI. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+</body>
+</html>

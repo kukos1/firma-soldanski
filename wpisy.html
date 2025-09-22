@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wpisy i Poradniki - PAWEŁ SOŁDAŃSKI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (dla ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- PEŁNY BLOK STYLÓW --- */
+        :root {
+            --primary-color: #0a2342; --secondary-color: #2ca58d; --light-gray-color: #f4f4f4;
+            --dark-gray-color: #333; --white-color: #ffffff; --font-family: 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-family); line-height: 1.6; color: var(--dark-gray-color); }
+        .container { max-width: 1200px; margin: auto; padding: 0 2rem; }
+        h1, h2, h3 { font-weight: 600; color: var(--primary-color); }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+        .btn { display: inline-block; padding: 12px 28px; background: var(--secondary-color); color: var(--white-color); text-decoration: none; border-radius: 5px; font-weight: 600; transition: transform 0.3s ease, background-color 0.3s ease; }
+        .btn:hover { background-color: #248b75; transform: translateY(-3px); }
+        section { padding: 4rem 0; }
+        #main-header { background: var(--white-color); padding: 1rem 0; position: sticky; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        #main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        #logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        #main-nav ul { list-style: none; display: flex; }
+        #main-nav ul li { margin-left: 2rem; }
+        #main-nav ul li a { text-decoration: none; color: var(--primary-color); font-weight: 600; position: relative; padding-bottom: 5px; }
+        #main-nav ul li a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--secondary-color); transition: width 0.3s ease; }
+        #main-nav ul li a:hover::after { width: 100%; }
+        #main-footer { background: var(--primary-color); color: var(--white-color); text-align: center; padding: 2rem 0; }
+        
+        .page-header { background: var(--primary-color); color: var(--white-color); padding: 3rem 0; text-align: center; }
+        .page-header h1 { color: var(--white-color); }
+
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .blog-card { 
+            background: var(--white-color); 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .blog-card img { width: 100%; height: 220px; object-fit: cover; }
+        .blog-card-content { 
+            padding: 1.5rem; 
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .blog-card-content .category { background: var(--secondary-color); color: white; padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 1rem; }
+        .blog-card-content h3 { margin-bottom: 1rem; }
+        .blog-card-content p { flex-grow: 1; margin-bottom: 1.5rem; }
+        .blog-card-content .btn { align-self: flex-start; }
+
+        @media (max-width: 768px) { #main-header .container { flex-direction: column; } #main-nav ul { margin-top: 1rem; } }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" id="logo">PAWEŁ SOŁDAŃSKI</a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="o-nas.html">O nas</a></li>
+                    <li><a href="inwestycje.html">Inwestycje</a></li>
+                    <li><a href="nowosci.html">Nowości</a></li>
+                    <li><a href="wpisy.html">Wpisy</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Wpisy i Poradniki</h1>
+                <p>Dzielimy się naszą wiedzą i doświadczeniem. Przeczytaj nasze artykuły o rynku nieruchomości.</p>
+            </div>
+        </section>
+
+        <section id="blog-posts">
+            <div class="container">
+                <div class="blog-grid">
+                    <!-- Wpis 1 -->
+                    <div class="blog-card">
+                        <img src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Klucze do mieszkania">
+                        <div class="blog-card-content">
+                            <span class="category">Poradnik</span>
+                            <h3>Jak wybrać idealne mieszkanie? 5 kluczowych porad</h3>
+                            <p>Zakup mieszkania to ważna decyzja. Sprawdź, na co zwrócić uwagę, by dokonać najlepszego wyboru...</p>
+                            <a href="wpis-jak-wybrac-mieszkanie.html" class="btn">Czytaj więcej</a>
+                        </div>
+                    </div>
+                    <!-- Wpis 2 -->
+                    <div class="blog-card">
+                        <img src="https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Nowoczesne osiedle">
+                        <div class="blog-card-content">
+                            <span class="category">Analiza Rynku</span>
+                            <h3>Trendy na rynku nieruchomości w 2025 roku</h3>
+                            <p>Co zmieni się na rynku? Jakie lokalizacje zyskują na wartości? Analizujemy najnowsze trendy...</p>
+                            <a href="wpis-trendy-nieruchomosci-2025.html" class="btn">Czytaj więcej</a>
+                        </div>
+                    </div>
+                    <!-- Wpis 3 -->
+                    <div class="blog-card">
+                        <img src="https://images.pexels.com/photos/2089699/pexels-photo-2089699.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Ekologiczny dom">
+                        <div class="blog-card-content">
+                            <span class="category">Technologie</span>
+                            <h3>Zalety energooszczędnych domów</h3>
+                            <p>Nowoczesne budownictwo to nie tylko design, ale i ekologia. Dowiedz się, ile możesz zaoszczędzić...</p>
+                            <a href="wpis-domy-energooszczedne.html" class="btn">Czytaj więcej</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2025 PAWEŁ SOŁDAŃSKI. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+</body>
+</html>

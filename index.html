@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWEŁ SOŁDAŃSKI - Nowoczesne Inwestycje Budowlane</title>
+    <meta name="description" content="Firma budowlana Paweł Sołdański - realizujemy nowoczesne inwestycje mieszkaniowe i komercyjne. Poznaj naszą ofertę.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (dla ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- RESET I GLOBALNE STYLE --- */
+        :root {
+            --primary-color: #0a2342; /* Głęboki granat */
+            --secondary-color: #2ca58d; /* Akcent - morski zielony */
+            --light-gray-color: #f4f4f4;
+            --dark-gray-color: #333;
+            --white-color: #ffffff;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--dark-gray-color);
+            background-color: var(--white-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--secondary-color);
+            color: var(--white-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #248b75;
+            transform: translateY(-3px);
+        }
+        
+        /* --- HEADER I NAWIGACJA --- */
+        #main-header {
+            background: var(--white-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        #main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        #main-nav ul li {
+            margin-left: 2rem;
+        }
+
+        #main-nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        #main-nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        #main-nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* --- SEKCJA GŁÓWNA (HERO) --- */
+        #hero {
+            background: linear-gradient(rgba(10, 35, 66, 0.7), rgba(10, 35, 66, 0.7)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center/cover;
+            height: 100vh;
+            color: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+        
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--white-color);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* --- SEKCJA O NAS --- */
+        #about {
+            background: var(--light-gray-color);
+        }
+        #about .about-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        #about .about-text {
+            flex: 1;
+        }
+        #about .about-image {
+            flex: 1;
+        }
+        #about .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- SEKCJA INWESTYCJE --- */
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .investment-card {
+            background: var(--white-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .investment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .investment-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .investment-card-content {
+            padding: 1.5rem;
+        }
+        .investment-card-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        .investment-card-content p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .investment-card-content .location {
+            color: var(--dark-gray-color);
+            font-weight: 600;
+        }
+        .investment-card-content .location i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        /* --- SEKCJA WPISY/NOWOŚCI --- */
+        #news {
+            background-color: var(--light-gray-color);
+        }
+        .news-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background: var(--white-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .news-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+        }
+
+        /* --- SEKCJA KONTAKT --- */
+        #contact .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        #contact form {
+            display: flex;
+            flex-direction: column;
+        }
+        #contact form input, #contact form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--font-family);
+        }
+        #contact form input:focus, #contact form textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        #contact .contact-info ul {
+            list-style: none;
+        }
+        #contact .contact-info li {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        #contact .contact-info i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 1.5rem;
+            width: 30px;
+        }
+
+        /* --- FOOTER --- */
+        #main-footer {
+            background: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* --- MEDIA QUERIES (RESPONSYWNOŚĆ) --- */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            #main-header .container {
+                flex-direction: column;
+            }
+
+            #main-nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #main-nav ul li {
+                margin: 0.5rem;
+            }
+
+            #hero {
+                padding-top: 120px; /* Dodatkowy padding ze względu na stały header */
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            #about .about-content {
+                flex-direction: column;
+            }
+
+            .news-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #contact .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ======================= HEADER ======================= -->
+    <header id="main-header">
+        <div class="container">
+            <a href="index.html" id="logo">PAWEŁ SOŁDAŃSKI</a>
+            
+            <!-- POCZĄTEK ZAKTUALIZOWANEJ NAWIGACJI -->
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="o-nas.html">O nas</a></li>
+                    <li><a href="inwestycje.html">Inwestycje</a></li>
+                    <li><a href="nowosci.html">Nowości</a></li>
+                    <li><a href="wpisy.html">Wpisy</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            <!-- KONIEC ZAKTUALIZOWANEJ NAWIGACJI -->
+
+        </div>
+    </header>
+
+    <main>
+        <!-- ======================= SEKCJA GŁÓWNA "HERO" ======================= -->
+        <section id="hero">
+            <h1>Budujemy Przyszłość, Tworzymy Przestrzeń</h1>
+            <p>Specjalizujemy się w realizacji nowoczesnych inwestycji, które łączą innowacyjność, funkcjonalność i najwyższą jakość wykonania.</p>
+            <a href="inwestycje.html" class="btn">Zobacz nasze inwestycje</a>
+        </section>
+
+        <!-- ======================= SEKCJA "O NAS" ======================= -->
+        <section id="about">
+            <div class="container">
+                <h2>Kilka słów o nas</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Doświadczenie i Pasja w Budownictwie</h3>
+                        <p>Firma PAWEŁ SOŁDAŃSKI powstała z pasji do tworzenia wyjątkowych miejsc do życia i pracy. Od lat działamy na rynku budowlanym, zdobywając cenne doświadczenie i zaufanie Klientów. Naszą misją jest dostarczanie nieruchomości, które nie tylko spełniają, ale i przewyższają oczekiwania pod względem jakości, estetyki i komfortu.</p>
+                        <p>Nasz zespół to wykwalifikowani specjaliści – od inżynierów po architektów – którzy dbają o każdy detal na każdym etapie realizacji projektu. Stawiamy na transparentność, rzetelność i terminowość.</p>
+                        <a href="o-nas.html" class="btn">Dowiedz się więcej</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Zespół firmy dyskutujący nad projektem">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= SEKCJA "INWESTYCJE" ======================= -->
+        <section id="investments">
+            <div class="container">
+                <h2>Nasze Inwestycje</h2>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto;">Prezentujemy nasze aktualne i zrealizowane projekty. Każdy z nich to dowód naszego zaangażowania w tworzenie przestrzeni najwyższej jakości.</p>
+                <div class="investment-grid">
+                    <!-- Karta Inwestycji 1 -->
+                    <div class="investment-card">
+                        <img src="https://images.pexels.com/photos/209274/pexels-photo-209274.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Nowoczesny apartamentowiec">
+                        <div class="investment-card-content">
+                            <h3>Osiedle Zielona Przystań</h3>
+                            <p class="location"><i class="fas fa-map-marked-alt"></i> Warszawa, Mokotów</p>
+                            <p>Kameralne osiedle w sercu zielonej dzielnicy, idealne dla rodzin i osób ceniących spokój blisko centrum.</p>
+                            <a href="inwestycje.html" class="btn">Zobacz szczegóły</a>
+                        </div>
+                    </div>
+                    <!-- Karta Inwestycji 2 -->
+                    <div class="investment-card">
+                        <img src="https://images.pexels.com/photos/259751/pexels-photo-259751.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Elegancki budynek biurowy">
+                        <div class="investment-card-content">
+                            <h3>Lofty Klonowa</h3>
+                            <p class="location"><i class="fas fa-map-marked-alt"></i> Kraków, Stare Podgórze</p>
+                            <p>Projekt rewitalizacji dawnej fabryki, w którym historia spotyka się z nowoczesnym designem.</p>
+                            <a href="inwestycje.html" class="btn">Zobacz szczegóły</a>
+                        </div>
+                    </div>
+                    <!-- Karta Inwestycji 3 -->
+                    <div class="investment-card">
+                        <img src="https://images.pexels.com/photos/221024/pexels-photo-221024.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Domy jednorodzinne w zabudowie szeregowej">
+                        <div class="investment-card-content">
+                            <h3>Wille Słoneczne</h3>
+                            <p class="location"><i class="fas fa-map-marked-alt"></i> Wrocław, Krzyki</p>
+                            <p>Kompleks luksusowych domów jednorodzinnych z prywatnymi ogrodami, zaprojektowany z myślą o komforcie.</p>
+                            <a href="inwestycje.html" class="btn">Zobacz szczegóły</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= SEKCJA "NOWOŚCI I WPISY" ======================= -->
+        <section id="news">
+            <div class="container">
+                <h2>Nowości i Wpisy</h2>
+                
+                <div id="blog"> <!-- kotwica do wpisów -->
+                    <!-- Nowość 1 -->
+                    <div class="news-item">
+                        <div class="news-icon"><i class="fas fa-bullhorn"></i></div>
+                        <div class="news-content">
+                            <h4>Ruszyła sprzedaż mieszkań na Osiedlu Zielona Przystań!</h4>
+                            <p>Z przyjemnością informujemy o rozpoczęciu sprzedaży drugiego etapu naszej flagowej inwestycji. Zapraszamy do zapoznania się z ofertą dostępnych apartamentów.</p>
+                        </div>
+                    </div>
+                    <!-- Nowość 2 -->
+                    <div class="news-item">
+                        <div class="news-icon"><i class="fas fa-pen-nib"></i></div>
+                        <div class="news-content">
+                            <h4>WPIS: Jak wybrać idealne mieszkanie? 5 kluczowych porad</h4>
+                            <p>Nasi eksperci przygotowali krótki poradnik, który pomoże Ci podjąć jedną z najważniejszych życiowych decyzji. Przeczytaj, na co zwrócić uwagę przy wyborze nieruchomości.</p>
+                        </div>
+                    </div>
+                    <!-- Nowość 3 -->
+                    <div class="news-item">
+                        <div class="news-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="news-content">
+                            <h4>Dni otwarte w Willach Słonecznych już w ten weekend!</h4>
+                            <p>Serdecznie zapraszamy na dni otwarte naszej najnowszej inwestycji we Wrocławiu. To doskonała okazja, by zobaczyć domy modelowe i porozmawiać z naszymi doradcami.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================= SEKCJA "KONTAKT" ======================= -->
+        <section id="contact">
+            <div class="container">
+                <h2>Skontaktuj się z nami</h2>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto;">Masz pytania dotyczące naszych inwestycji lub chcesz nawiązać współpracę? Wypełnij formularz lub zadzwoń. Jesteśmy do Twojej dyspozycji.</p>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Dane Kontaktowe</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> ul. Przykładowa 123, 00-001 Warszawa</li>
+                            <li><i class="fas fa-phone"></i> +48 123 456 789</li>
+                            <li><i class="fas fa-envelope"></i> biuro@pawelsoldanski.pl</li>
+                            <li><i class="fas fa-users"></i> <strong>NIP:</strong> 123-456-78-90<br><strong>REGON:</strong> 123456789</li>
+                        </ul>
+                    </div>
+                    <form action="#">
+                        <h3>Napisz do nas</h3>
+                        <input type="text" name="name" placeholder="Imię i nazwisko" required>
+                        <input type="email" name="email" placeholder="Adres e-mail" required>
+                        <textarea name="message" rows="6" placeholder="Twoja wiadomość" required></textarea>
+                        <button type="submit" class="btn">Wyślij wiadomość</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer id="main-footer">
+        <p>&copy; 2025 PAWEŁ SOŁDAŃSKI. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+</body>
+</html>

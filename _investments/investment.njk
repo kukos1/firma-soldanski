@@ -1,0 +1,35 @@
+---
+layout: layout.html
+pagination:
+  data: collections.investments
+  size: 1
+  alias: investment
+permalink: "{{ investment.url }}"
+title: "{{ investment.data.title }}"
+---
+<section class="investment-header" style="background: linear-gradient(rgba(10, 35, 66, 0.7), rgba(10, 35, 66, 0.7)), url('{{ investment.data.image }}') no-repeat center center/cover;">
+    <h1>{{ investment.data.title }}</h1>
+    <p>{{ investment.data.location }}</p>
+</section>
+
+<section class="investment-details">
+    <div class="container details-grid">
+        <div class="main-content">
+            <h2>O inwestycji</h2>
+            {{ investment.templateContent | safe }}
+        </div>
+        <aside class="sidebar">
+            <h4>Najważniejsze atuty</h4>
+            <ul class="feature-list">
+                <li><i class="fas fa-map-marker-alt"></i> Lokalizacja: {{ investment.data.location }}</li>
+                <li><i class="fas fa-check-circle"></i> Status: {{ investment.data.status }}</li>
+                <li><i class="fas fa-calendar-alt"></i> Termin oddania: {{ investment.data.deadline }}</li>
+            </ul>
+            <br>
+            <a href="/kontakt.html" class="btn">Zapytaj o tę inwestycję</a>
+        </aside>
+    </div>
+     <div class="container">
+        <a href="/inwestycje.html" class="back-link"><i class="fas fa-arrow-left"></i> Powrót do wszystkich inwestycji</a>
+    </div>
+</section>
